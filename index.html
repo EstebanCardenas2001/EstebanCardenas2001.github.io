@@ -29,6 +29,14 @@
             margin: 0;
             padding: 0;
         }
+        /* Never show the browser's big play button over the background video */
+        .background-video::-webkit-media-controls,
+        .background-video::-webkit-media-controls-start-playback-button,
+        .background-video::-webkit-media-controls-overlay-play-button {
+            display: none !important;
+            -webkit-appearance: none;
+        }
+
         .background-video {
             position: static; 
             top: 0;
@@ -703,12 +711,25 @@
 </head>
 <body>
     
-    <video class="background-video" autoplay loop muted playsinline preload="auto" poster="images/background-poster.jpg">
+    <!-- No autoplay attribute: Safari shows a big play button when it blocks
+         that attribute, so playback is started from script instead -->
+    <video class="background-video" loop muted playsinline preload="auto" poster="images/background-poster.jpg">
         <source src="images/background-video-phone.webm" type="video/webm" media="(max-width: 768px), (max-height: 500px)">
         <source src="images/background-video-phone.mp4" type="video/mp4" media="(max-width: 768px), (max-height: 500px)">
         <source src="images/background-video.webm" type="video/webm">
         <source src="images/background-video.mp4" type="video/mp4">
     </video>
+    <script>
+        // Apple browsers (Safari, and every browser on iPhone/iPad) decode the
+        // MP4 in hardware but can stall on the WebM, so give them the MP4 only
+        (function () {
+            var v = document.querySelector(".background-video");
+            if (v && /Apple/.test(navigator.vendor || "")) {
+                v.querySelectorAll('source[type="video/webm"]').forEach(function (s) { s.remove(); });
+                v.load();
+            }
+        })();
+    </script>
     
     <div class="text-over-video">
         <h2>Physicist, Data Scientist.</h2>
@@ -977,6 +998,19 @@
     <script>
         // Pause the background video while it is scrolled out of view
         const video = document.querySelector(".background-video");
+        // Some browsers skip the autoplay attribute, so start the video from
+        // script as well, and again on the first tap or click if blocked
+        if (video) {
+            video.muted = true;
+            const tryPlay = () => {
+                const onScreen = video.getBoundingClientRect().bottom > 0;
+                if (video.paused && onScreen) video.play().catch(() => {});
+            };
+            tryPlay();
+            video.addEventListener("canplay", tryPlay, { once: true });
+            ["touchstart", "pointerdown", "keydown"].forEach((ev) =>
+                window.addEventListener(ev, tryPlay, { once: true, passive: true }));
+        }
         if (video && "IntersectionObserver" in window) {
             new IntersectionObserver(([entry]) => {
                 if (entry.isIntersecting) video.play().catch(() => {});
