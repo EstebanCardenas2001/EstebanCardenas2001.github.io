@@ -29,6 +29,14 @@
             margin: 0;
             padding: 0;
         }
+        /* Never show the browser's big play button over the background video */
+        .background-video::-webkit-media-controls,
+        .background-video::-webkit-media-controls-start-playback-button,
+        .background-video::-webkit-media-controls-overlay-play-button {
+            display: none !important;
+            -webkit-appearance: none;
+        }
+
         .background-video {
             position: static; 
             top: 0;
@@ -977,6 +985,19 @@
     <script>
         // Pause the background video while it is scrolled out of view
         const video = document.querySelector(".background-video");
+        // Some browsers skip the autoplay attribute, so start the video from
+        // script as well, and again on the first tap or click if blocked
+        if (video) {
+            video.muted = true;
+            const tryPlay = () => {
+                const onScreen = video.getBoundingClientRect().bottom > 0;
+                if (video.paused && onScreen) video.play().catch(() => {});
+            };
+            tryPlay();
+            video.addEventListener("canplay", tryPlay, { once: true });
+            ["touchstart", "pointerdown", "keydown"].forEach((ev) =>
+                window.addEventListener(ev, tryPlay, { once: true, passive: true }));
+        }
         if (video && "IntersectionObserver" in window) {
             new IntersectionObserver(([entry]) => {
                 if (entry.isIntersecting) video.play().catch(() => {});
