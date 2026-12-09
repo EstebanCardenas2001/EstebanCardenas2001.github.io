@@ -3,13 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Esteban Cardenas - Portfolio</title>
+    <title>Esteban Cárdenas Andino · Physicist, Data Scientist</title>
     <meta name="description" content="Esteban Cárdenas Andino: physicist and data scientist, Master's student in Physics of Data at the University of Padova. Research, projects and publications.">
     <meta property="og:title" content="Esteban Cárdenas Andino · Physicist, Data Scientist">
     <meta property="og:description" content="Master's student in Physics of Data at the University of Padova. Computational physics, machine learning and astrophysical data analysis.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="images/background-poster.jpg">
-    <link rel="icon" href="data:,">
+    <meta property="og:url" content="https://estebancardenas2001.github.io/">
+    <!-- Link previews (LinkedIn, WhatsApp, Slack...) need a full image URL -->
+    <meta property="og:image" content="https://estebancardenas2001.github.io/images/background-poster.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://estebancardenas2001.github.io/">
+    <!-- Black browser bars and dark scrollbars to match the page -->
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <!-- Start the hero poster download right away; phones get a smaller one
+         that matches their 480p video (same media queries as the script) -->
+    <link rel="preload" as="image" href="images/background-poster-phone.webp" type="image/webp" media="(max-width: 768px), (max-height: 500px)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/background-poster.webp" type="image/webp" media="(min-width: 769px) and (min-height: 501px)" fetchpriority="high">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Esteban Cárdenas Andino",
+        "jobTitle": "Physicist, Data Scientist",
+        "url": "https://estebancardenas2001.github.io/",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Padova" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Escuela Politécnica Nacional" },
+        "sameAs": ["https://github.com/EstebanCardenas2001"]
+    }
+    </script>
     <script>
         // Always open at the top with the video: don't restore the last
         // scroll position or jump to a #section left in the address bar
@@ -24,7 +50,6 @@
         /* --- 1. Background Style --- */
         body {
             background-color: #000000;
-            font-family: sans-serif;
             color: white;
             margin: 0;
             padding: 0;
@@ -99,18 +124,20 @@
         }
 
         .glass-content h2 {
-            /* Fluid font size for header, maxed at 70px */
-            font-size: 5vw; 
-            max-font-size: 70px;
+            /* Fluid font size for the header title */
+            font-size: 5vw;
             color: #FFFFFF;
-            font-weight: 700;
-            margin: 0;        
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            margin: 0;
         }
 
         .glass-content p {
-            font-size: 16px;
+            font-size: 17px;
+            font-style: italic;
             color: #E0E0E0;
-            font-weight: 300;
+            font-weight: 400;
+            letter-spacing: 0.02em;
             line-height: 1.5;
             margin: 0;
         }
@@ -127,13 +154,9 @@
             padding-right: 20px;
         }
 
-        .my-custom-text h2 {
-            font-size: 2.5em;
-        }
-
         .my-custom-text p {
             color: rgba(255, 255, 255, 0.75);
-            font-size: 1.1em;
+            font-size: 1em;
             line-height: 1.6;
             margin: 0 auto;
             max-width: 40em;
@@ -159,12 +182,14 @@
             width: 50%;
         }
         .text-over-video h2 {
-            font-size: 2em;
-            margin-bottom: 0.5em;
+            font-size: 2.4em;
+            font-style: italic;
+            margin-bottom: 0.4em;
         }
         .text-over-video p {
-            font-size: 1.2em;
-            line-height: 1.4;
+            font-size: 1.15em;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.9);
         }
 
         /* --- 6. HERO BUTTONS (liquid glass pills) --- */
@@ -180,8 +205,8 @@
             border-radius: 999px;
             margin-top: 25px;
             transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.25s, background-color 0.25s;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            font-weight: 400;
+            letter-spacing: 0.03em;
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
             /* smoked tint over the glass so the white label stays readable */
             background-color: rgba(10, 10, 10, 0.42);
@@ -240,20 +265,22 @@
         }
 
         /* --- 8. PUBLICATIONS/ACTIVITIES LIST STYLE --- */
+        /* Same bullets and alignment as the CV entries above */
         .publications-list {
-            list-style-position: inside; 
-            padding-left: 10px; 
-            margin: 0 auto; 
+            padding-left: 30px;
+            margin: 0 auto;
             max-width: 40em;
         }
 
         .publications-list li {
-            color: rgba(255, 255, 255, 0.75); 
+            color: rgba(255, 255, 255, 0.75);
             line-height: 1.6;
-            margin-bottom: 15px; 
-            text-align: justify;
-            padding-left: 10px; 
-            text-indent: -10px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        /* superscripts (e+e-) without stretching the line */
+        sup {
+            line-height: 0;
         }
 
         /* --- 9. GLASS NAV MENU --- */
@@ -271,15 +298,20 @@
             pointer-events: auto;
         }
         .glass-nav a {
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.92);
             text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            font-size: 18px;
+            font-weight: 400;
+            font-variant-caps: all-small-caps;
+            letter-spacing: 0.12em;
             transition: color 0.2s;
         }
-        .glass-nav a:hover {
-            color: #ff9a4d;
+        .glass-nav a:hover,
+        .glass-nav a:focus-visible {
+            color: #fff;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.3em;
         }
         .cv-section,
         .site-footer {
@@ -362,7 +394,8 @@
             min-width: 0;
         }
         .project-card h3 {
-            font-size: 1.1em;
+            font-size: 1.2em;
+            font-weight: 700;
             margin: 0 0 6px 0;
         }
         .my-custom-text .project-card p {
@@ -400,6 +433,7 @@
         }
         .tags span {
             font-size: 0.8em;
+            letter-spacing: 0.02em;
             padding: 3px 10px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.08);
@@ -417,7 +451,8 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #fff;
             font-size: 0.85em;
-            font-weight: 600;
+            font-weight: 400;
+            letter-spacing: 0.02em;
             text-decoration: none;
             transition: background-color 0.2s;
         }
@@ -433,14 +468,26 @@
             margin-bottom: 16px;
         }
         .skill-group h3 {
-            font-size: 1em;
-            font-weight: 600;
+            font-size: 1.05em;
+            font-style: italic;
+            font-weight: 400;
             margin: 0 0 8px 0;
             color: rgba(255, 255, 255, 0.85);
         }
+        /* Links: white with a soft underline, like the rest of the
+           black-and-white glass design */
         .publications-list a,
         .site-footer a {
-            color: #ff9a4d;
+            color: #fff;
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.4);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
+            transition: text-decoration-color 0.2s;
+        }
+        .publications-list a:hover,
+        .site-footer a:hover {
+            text-decoration-color: #fff;
         }
         .site-footer a {
             overflow-wrap: anywhere;
@@ -473,119 +520,17 @@
             font-weight: 400;
             letter-spacing: 0.01em;
         }
-        .glass-content h2 {
-            font-weight: 400;
-            letter-spacing: 0.03em;
-        }
-        .glass-content p {
-            font-size: 17px;
-            font-style: italic;
-            font-weight: 400;
-            letter-spacing: 0.02em;
-        }
-        .glass-nav a {
-            color: rgba(255, 255, 255, 0.92);
-            font-size: 18px;
-            font-weight: 400;
-            font-variant-caps: all-small-caps;
-            letter-spacing: 0.12em;
-        }
-        .text-over-video h2 {
-            font-size: 2.4em;
-            font-style: italic;
-            margin-bottom: 0.4em;
-        }
-        .text-over-video p {
-            font-size: 1.15em;
-            line-height: 1.55;
-            color: rgba(255, 255, 255, 0.9);
-        }
-        .github-button {
-            font-weight: 400;
-            font-size: 1em;
-            letter-spacing: 0.03em;
-        }
         .cv-section > h2 {
             font-size: 2.1em;
             padding-bottom: 0.25em;
             border-bottom: 1px solid rgba(255, 255, 255, 0.15);
         }
-        .my-custom-text p {
-            font-size: 1em;
-        }
         .cv-date {
             font-variant-numeric: tabular-nums;
         }
-        .project-card h3 {
-            font-size: 1.2em;
-            font-weight: 700;
-        }
-        .skill-group h3 {
-            font-size: 1.05em;
-            font-style: italic;
-            font-weight: 400;
-        }
-        .tags span,
-        .project-link {
-            font-weight: 400;
-            letter-spacing: 0.02em;
-        }
 
-        /* ======================================================= */
-        /* !!! MOBILE RESPONSIVENESS FIXES !!!            */
-        /* ======================================================= */
-
+        /* Narrow screens: stack CV dates under the entries */
         @media (max-width: 768px) {
-            
-            /* --- Glass Pane Overrides --- */
-            .glass-pane {
-                width: 90%; /* Wider fluid width */
-                height: 130px;
-                top: max(10%, 75px);
-            }
-            .glass-content h2 {
-                font-size: 8vw; /* Shrink header font relative to screen */
-            }
-            .glass-content p {
-                font-size: 13px;
-            }
-            .glass-nav {
-                gap: 2px 12px;
-                margin-top: 6px;
-            }
-            .glass-nav a {
-                font-size: 12px;
-            }
-            .cv-section,
-            .site-footer {
-                scroll-margin-top: 170px;
-            }
-            .glass-pane-left {
-                position: relative; /* Change sticky to relative for better flow */
-                width: 90%; /* Full width */
-                left: 50%;
-                top: 0;
-                transform: translate(-50%, 0);
-            }
-            
-            /* --- Intro Text Over Video --- */
-            .text-over-video {
-                top: 50%;
-                width: 95%;
-                padding: 0 10px;
-            }
-            .text-over-video h2 {
-                font-size: 1.5em;
-            }
-            .text-over-video p {
-                font-size: 1em;
-            }
-
-            /* --- Scrolling Content Adjustments --- */
-            .my-custom-text {
-                padding-top: 50px; /* Reduce the huge gap */
-            }
-            
             /* --- CV Item Stacking (Education/Research) --- */
             .cv-item {
                 display: block; /* Stacks institution and dates vertically */
@@ -597,13 +542,6 @@
                 font-size: 0.9em;
                 margin-top: 2px;
                 text-align: left;
-            }
-
-            /* --- List Adjustments (Publications/Activities) --- */
-            .publications-list li {
-                text-align: left; /* Remove justification to prevent ugly spacing on mobile */
-                text-indent: -15px; /* Adjust indent for smaller screens */
-                padding-left: 15px;
             }
         }
         /* ======================================================= */
@@ -664,6 +602,16 @@
             .cv-section,
             .site-footer {
                 scroll-margin-top: calc(var(--header-bottom, 112px) + 16px);
+            }
+            /* Footer: one item per line instead of wrapping around the dots */
+            .site-footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                text-align: center;
+            }
+            .footer-dot {
+                display: none;
             }
 
             /* Hero: the video sits behind and the text flows below the header */
@@ -768,17 +716,20 @@
     
     <!-- No autoplay attribute: Safari shows a big play button when it blocks
          that attribute, so playback is started from script instead -->
-    <video class="background-video" loop muted playsinline preload="auto" poster="images/background-poster.jpg">
+    <video class="background-video" loop muted playsinline preload="auto">
         <source src="images/background-video-phone.webm" type="video/webm" media="(max-width: 768px), (max-height: 500px)">
         <source src="images/background-video-phone.mp4" type="video/mp4" media="(max-width: 768px), (max-height: 500px)">
         <source src="images/background-video.webm" type="video/webm">
         <source src="images/background-video.mp4" type="video/mp4">
     </video>
     <script>
-        // Apple browsers (Safari, and every browser on iPhone/iPad) decode the
-        // MP4 in hardware but can stall on the WebM, so give them the MP4 only
         (function () {
             var v = document.querySelector(".background-video");
+            // Poster shown until the video starts: phones get a 480p one
+            var phone = matchMedia("(max-width: 768px), (max-height: 500px)").matches;
+            if (v) v.poster = phone ? "images/background-poster-phone.webp" : "images/background-poster.webp";
+            // Apple browsers (Safari, and every browser on iPhone/iPad) decode
+            // the MP4 in hardware but can stall on the WebM: MP4 only for them
             if (v && /Apple/.test(navigator.vendor || "")) {
                 v.querySelectorAll('source[type="video/webm"]').forEach(function (s) { s.remove(); });
                 v.load();
@@ -1047,9 +998,9 @@
 
         <footer class="site-footer" id="contact">
             <a href="mailto:estebanfernando.cardenasandino@studenti.unipd.it">estebanfernando.cardenasandino@studenti.unipd.it</a>
-            <span>·</span>
+            <span class="footer-dot" aria-hidden="true">·</span>
             <a href="https://github.com/EstebanCardenas2001" target="_blank" rel="noopener">GitHub</a>
-            <span>·</span>
+            <span class="footer-dot" aria-hidden="true">·</span>
             <span>Padova, Italy</span>
         </footer>
     </div>

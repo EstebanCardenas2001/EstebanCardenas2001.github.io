@@ -552,6 +552,7 @@
 
       if (srcCanvas.width === 0 || srcCanvas.height === 0) return;
       this.staticSnapshotCanvas = srcCanvas;
+      this._texVersion = (this._texVersion || 0) + 1;
       const gl = this.gl;
       if (!this.texture) this.texture = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, this.texture);
@@ -599,7 +600,49 @@
     }
 
     /* ----------------------------- */
-    render() {
+    /* -----------------------------
+     *  Called by the animation loop every frame. Draws only when something
+     *  on screen changed: a new video frame, a scroll, a resize, a lens that
+     *  moved or is fading in. Idle frames cost almost nothing, instead of
+     *  redrawing every lens 60 times a second.
+     * ----------------------------- */
+    renderIfChanged() {
+      if (!this.texture) return;
+      const animated =
+        this._revealAnimating ||
+        this._dynamicNodes.length > 0 ||
+        this.lenses.some(
+          (ln) => ln.options.specular || ln.options.tilt || ln._mirrorActive
+        );
+      if (animated) {
+        this.render();
+        return;
+      }
+      const newFrame = this._updateDynamicVideos();
+      const vv = window.visualViewport;
+      const snap = this.snapshotTarget.getBoundingClientRect();
+      const sig = [
+        this._texVersion,
+        innerWidth,
+        innerHeight,
+        this.canvas.width,
+        this.canvas.height,
+        snap.left,
+        snap.top,
+        vv ? vv.offsetLeft : 0,
+        vv ? vv.offsetTop : 0,
+      ];
+      this.lenses.forEach((ln) => {
+        const r = ln.el.getBoundingClientRect();
+        sig.push(r.left, r.top, r.width, r.height, ln._revealProgress);
+      });
+      const key = sig.join(",");
+      if (!newFrame && key === this._lastRenderKey) return;
+      this._lastRenderKey = key;
+      this.render(true);
+    }
+
+    render(videosDone) {
       const gl = this.gl;
       if (!this.texture) return;
 
@@ -617,7 +660,7 @@
       const time = (Date.now() - this.startTime) / 1000;
       gl.uniform1f(this.u.time, time);
 
-      this._updateDynamicVideos();
+      if (!videosDone) this._updateDynamicVideos();
 
       this._updateDynamicNodes();
 
@@ -751,6 +794,7 @@
 
     /* ----------------------------- */
     _updateDynamicVideos() {
+      let uploaded = false;
       if (this._isScrolling && this._scrollUpdateCounter % 2 !== 0) return;
       if (this._videoFrameInterval) {
         const now = performance.now();
@@ -839,7 +883,29 @@
             drawH
           );
 
-          this._tmpCtx.drawImage(vid, 0, 0, drawW, drawH);
+          // Crop the frame the way the page shows it (object-fit: cover),
+          // so the glass refracts the same part of the video that is
+          // behind it instead of the whole frame squeezed to fit
+          const vw = vid.videoWidth;
+          const vh = vid.videoHeight;
+          if (style.objectFit === "cover" && vw && vh) {
+            const k = Math.max(rect.width / vw, rect.height / vh);
+            const sw = rect.width / k;
+            const sh = rect.height / k;
+            this._tmpCtx.drawImage(
+              vid,
+              (vw - sw) / 2,
+              (vh - sh) / 2,
+              sw,
+              sh,
+              0,
+              0,
+              drawW,
+              drawH
+            );
+          } else {
+            this._tmpCtx.drawImage(vid, 0, 0, drawW, drawH);
+          }
           this._tmpCtx.restore();
         } catch (e) {
           console.warn("liquidGL: Error drawing video frame", e);
@@ -891,7 +957,9 @@
           gl.UNSIGNED_BYTE,
           this._tmpCanvas
         );
+        uploaded = true;
       });
+      return uploaded;
     }
 
     /* ----------------------------- */
@@ -2047,7 +2115,7 @@
 
     if (!renderer._rafId && !renderer.useExternalTicker) {
       const loop = () => {
-        renderer.render();
+        renderer.renderIfChanged();
         renderer._rafId = requestAnimationFrame(loop);
       };
       renderer._rafId = requestAnimationFrame(loop);
