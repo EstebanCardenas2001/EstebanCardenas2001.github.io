@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass test (Liquid Glass UI) - Esteban Cardenas</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Esteban Cárdenas Andino: physicist and data scientist, Master's student in Physics of Data at the University of Padova. Research, projects and publications.">
+    <meta property="og:title" content="Esteban Cárdenas Andino · Physicist, Data Scientist">
+    <meta property="og:description" content="Master's student in Physics of Data at the University of Padova. Computational physics, machine learning and astrophysical data analysis.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/background-poster.jpg">
+    <link rel="icon" href="data:,">
+    <script>
+        // Always open at the top with the video: don't restore the last
+        // scroll position or jump to a #section left in the address bar
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        addEventListener("pageshow", (e) => {
+            if (e.persisted) scrollTo({ top: 0, behavior: "instant" });
+        });
+    </script>
+
+    <style>
+        /* --- 1. Background Style --- */
+        body {
+            background-color: #000000;
+            font-family: sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        .background-video {
+            position: static; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* --- 2. Glass Pane Styles (Made Fluid) --- */
+        .glass-pane {
+            position: fixed;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%; /* Fluid width */
+            max-width: 900px; /* Maximum desktop size */
+            height: 150px;
+            top: max(15%, 85px);
+            z-index: 99;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-pane-left .about-title {
+            font-size: 30px;
+        }
+
+        .glass-pane-left {
+            position: sticky;
+            top: 30%;
+            left: 40%;
+            transform: translateY(-50%);
+            width: 250px;
+            height: 50px;
+            z-index: 99;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* Light tint shown until the WebGL glass effect has loaded */
+        .glass-fallback {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        /* --- 3. Glass Content Style (Made Fluid) --- */
+        .glass-content {
+            position: fixed;
+            z-index: 3;
+            color: white;
+            text-align: center;
+            padding: 0px;
+            user-select: none;
+        }
+
+        .glass-content h2 {
+            /* Fluid font size for header, maxed at 70px */
+            font-size: 5vw; 
+            max-font-size: 70px;
+            color: #FFFFFF;
+            font-weight: 700;
+            margin: 0;        
+        }
+
+        .glass-content p {
+            font-size: 16px;
+            color: #E0E0E0;
+            font-weight: 300;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* --- 4. Main Page Content Style --- */
+        .my-custom-text {
+            color: white;
+            text-align: left;
+            padding-top: 100px;
+            padding-bottom: 3em;
+            max-width: 60em; 
+            margin: 0 auto;
+            padding-left: 20px; 
+            padding-right: 20px;
+        }
+
+        .my-custom-text h2 {
+            font-size: 2.5em;
+        }
+
+        .my-custom-text p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 0 auto;
+            max-width: 40em;
+        }
+        
+        /* --- 5. TEXT OVER VIDEO (INTRO TEXT) --- */
+        .text-over-video {
+            position: absolute; 
+            top: 55%;           
+            left: 50%;          
+            transform: translate(-50%, -50%);
+            z-index: 10;        
+            color: white;
+            text-align: center; /* Changed from justify for better centering */
+            max-width: 80%;
+        }
+        .text-over-video h2 {
+            font-size: 2em;
+            margin-bottom: 0.5em;
+        }
+        .text-over-video p {
+            font-size: 1.2em;
+            line-height: 1.4;
+        }
+
+        /* --- 6. GITHUB BUTTON STYLE --- */
+        .github-button {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            background-color: #333;
+            border: 2px solid #555;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            transition: background-color 0.3s, transform 0.1s;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .github-button:hover {
+            background-color: #555;
+            transform: translateY(-2px);
+        }
+
+        .github-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        /* --- 7. CV Alignment Styles (Used for Education/Experience) --- */
+        .cv-item {
+            display: flex;
+            justify-content: space-between;
+            max-width: 40em;
+            margin: 0 auto 5px auto; 
+            padding: 0 10px;
+        }
+        .cv-date {
+            white-space: nowrap; 
+            opacity: 0.8; 
+            text-align: right;
+        }
+
+        /* --- 8. PUBLICATIONS/ACTIVITIES LIST STYLE --- */
+        .publications-list {
+            list-style-position: inside; 
+            padding-left: 10px; 
+            margin: 0 auto; 
+            max-width: 40em;
+        }
+
+        .publications-list li {
+            color: rgba(255, 255, 255, 0.75); 
+            line-height: 1.6;
+            margin-bottom: 15px; 
+            text-align: justify;
+            padding-left: 10px; 
+            text-indent: -10px;
+        }
+
+        /* --- 9. GLASS NAV MENU --- */
+        html {
+            scroll-behavior: smooth;
+        }
+        .glass-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px 18px;
+            margin-top: 8px;
+            user-select: none;
+            /* liquidGL disables pointer events on the glass element */
+            pointer-events: auto;
+        }
+        .glass-nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+        .glass-nav a:hover {
+            color: #ff9a4d;
+        }
+        .cv-section,
+        .site-footer {
+            scroll-margin-top: 220px;
+        }
+
+        /* --- 10. SECTIONS, PROJECTS AND SKILLS --- */
+        .cv-section {
+            max-width: 40em;
+            margin: 50px auto 0 auto;
+        }
+        .cv-section > h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .cv-entry {
+            margin-bottom: 22px;
+        }
+        .cv-item span:first-child {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+        }
+        .cv-item em,
+        .project-sub {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .cv-bullets {
+            max-width: 40em;
+            margin: 6px auto 0 auto;
+            padding-left: 30px;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        /* an opened card grows on its own, its neighbours keep their size */
+        .project-grid:has(.project-card[open]) {
+            align-items: start;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .project-card:hover,
+        .project-card[open] {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .project-card summary {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 18px 20px;
+            cursor: pointer;
+            list-style: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .project-card summary::-webkit-details-marker {
+            display: none;
+        }
+        .project-card summary:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, 0.6);
+            outline-offset: -4px;
+            border-radius: 20px;
+        }
+        .project-head {
+            flex: 1;
+            min-width: 0;
+        }
+        .project-card h3 {
+            font-size: 1.1em;
+            margin: 0 0 6px 0;
+        }
+        .my-custom-text .project-card p {
+            font-size: 0.95em;
+            margin: 0 0 10px 0;
+        }
+        .my-custom-text .project-card .project-sub {
+            display: block;
+            font-size: 0.85em;
+            font-style: italic;
+            margin: 0;
+        }
+        .project-chevron {
+            flex: none;
+            width: 22px;
+            height: 22px;
+            margin-top: 1px;
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.7);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.3s ease;
+        }
+        .project-card[open] .project-chevron {
+            transform: rotate(180deg);
+        }
+        .project-body {
+            padding: 0 20px 18px;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tags span {
+            font-size: 0.8em;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .project-link:hover,
+        .project-link:focus-visible {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .project-link svg {
+            width: 16px;
+            height: 16px;
+        }
+        .skill-group {
+            margin-bottom: 16px;
+        }
+        .skill-group h3 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .publications-list a,
+        .site-footer a {
+            color: #ff9a4d;
+        }
+        .site-footer a {
+            overflow-wrap: anywhere;
+        }
+        .site-footer {
+            max-width: 40em;
+            margin: 70px auto 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95em;
+        }
+
+        /* --- 11. TYPOGRAPHY: Times New Roman --- */
+        /* Liberation Serif and Tinos have the same letter widths as Times
+           New Roman, for devices that don't ship it (Linux, ChromeOS) */
+        body {
+            font-family: "Times New Roman", Times, "Liberation Serif", Tinos, serif;
+            /* a serif reads smaller than a sans at the same size */
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+        h2,
+        h3 {
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+        .glass-content h2 {
+            font-weight: 400;
+            letter-spacing: 0.03em;
+        }
+        .glass-content p {
+            font-size: 17px;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+        .glass-nav a {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 18px;
+            font-weight: 400;
+            font-variant-caps: all-small-caps;
+            letter-spacing: 0.12em;
+        }
+        .text-over-video h2 {
+            font-size: 2.4em;
+            font-style: italic;
+            margin-bottom: 0.4em;
+        }
+        .text-over-video p {
+            font-size: 1.15em;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .github-button {
+            font-weight: 400;
+            font-size: 1em;
+            letter-spacing: 0.03em;
+        }
+        .cv-section > h2 {
+            font-size: 2.1em;
+            padding-bottom: 0.25em;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .my-custom-text p {
+            font-size: 1em;
+        }
+        .cv-date {
+            font-variant-numeric: tabular-nums;
+        }
+        .project-card h3 {
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+        .skill-group h3 {
+            font-size: 1.05em;
+            font-style: italic;
+            font-weight: 400;
+        }
+        .tags span,
+        .project-link {
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ======================================================= */
+        /* !!! MOBILE RESPONSIVENESS FIXES !!!            */
+        /* ======================================================= */
+
+        @media (max-width: 768px) {
+            
+            /* --- Glass Pane Overrides --- */
+            .glass-pane {
+                width: 90%; /* Wider fluid width */
+                height: 130px;
+                top: max(10%, 75px);
+            }
+            .glass-content h2 {
+                font-size: 8vw; /* Shrink header font relative to screen */
+            }
+            .glass-content p {
+                font-size: 13px;
+            }
+            .glass-nav {
+                gap: 2px 12px;
+                margin-top: 6px;
+            }
+            .glass-nav a {
+                font-size: 12px;
+            }
+            .cv-section,
+            .site-footer {
+                scroll-margin-top: 170px;
+            }
+            .glass-pane-left {
+                position: relative; /* Change sticky to relative for better flow */
+                width: 90%; /* Full width */
+                left: 50%;
+                top: 0;
+                transform: translate(-50%, 0);
+            }
+            
+            /* --- Intro Text Over Video --- */
+            .text-over-video {
+                top: 50%;
+                width: 95%;
+                padding: 0 10px;
+            }
+            .text-over-video h2 {
+                font-size: 1.5em;
+            }
+            .text-over-video p {
+                font-size: 1em;
+            }
+
+            /* --- Scrolling Content Adjustments --- */
+            .my-custom-text {
+                padding-top: 50px; /* Reduce the huge gap */
+            }
+            
+            /* --- CV Item Stacking (Education/Research) --- */
+            .cv-item {
+                display: block; /* Stacks institution and dates vertically */
+                text-align: left;
+                padding-bottom: 15px;
+            }
+            .cv-date {
+                display: block;
+                font-size: 0.9em;
+                margin-top: 2px;
+                text-align: left;
+            }
+
+            /* --- List Adjustments (Publications/Activities) --- */
+            .publications-list li {
+                text-align: left; /* Remove justification to prevent ugly spacing on mobile */
+                text-indent: -15px; /* Adjust indent for smaller screens */
+                padding-left: 15px;
+            }
+        }
+        /* ======================================================= */
+        /* PHONES (portrait and landscape)                         */
+        /* Phones get a lightweight CSS glass instead of the WebGL */
+        /* effect, a compact header and a hero that fits the screen */
+        /* ======================================================= */
+        @media (max-width: 768px), (max-height: 500px) {
+            .glass-pane {
+                top: 10px;
+                transform: translateX(-50%);
+                width: calc(100% - 20px);
+                max-width: 720px;
+                height: auto;
+                padding: 10px 10px 6px;
+                box-sizing: border-box;
+                border-radius: 22px;
+            }
+            .glass-fallback {
+                background: rgba(18, 18, 18, 0.55);
+                -webkit-backdrop-filter: blur(14px) saturate(140%);
+                backdrop-filter: blur(14px) saturate(140%);
+                /* inset shadow instead of a border so removing it moves nothing */
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+                    0 8px 24px rgba(0, 0, 0, 0.35);
+            }
+            .glass-pane .glass-content {
+                position: static;
+                width: 100%;
+            }
+            .glass-content h2 {
+                font-size: clamp(22px, 6.5vw, 30px);
+            }
+            .glass-content p {
+                font-size: 12px;
+                margin-top: 2px;
+            }
+            .glass-nav {
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                max-width: 420px;
+                margin-left: auto;
+                margin-right: auto;
+                gap: 0;
+                margin-top: 4px;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .glass-nav::-webkit-scrollbar {
+                display: none;
+            }
+            .glass-nav a {
+                font-size: clamp(12px, 3.4vw, 13px);
+                letter-spacing: 0.2px;
+                padding: 8px 3px;
+                white-space: nowrap;
+            }
+            .cv-section,
+            .site-footer {
+                scroll-margin-top: calc(var(--header-bottom, 112px) + 16px);
+            }
+
+            /* Hero: the video sits behind and the text flows below the header */
+            .background-video {
+                position: absolute;
+                height: 100vh;
+                height: 100svh;
+            }
+            .text-over-video {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                width: auto;
+                max-width: 36em;
+                min-height: 100vh;
+                min-height: 100svh;
+                margin: 0 auto;
+                padding: calc(var(--header-bottom, 112px) + 20px) 20px 40px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .hero-buttons {
+                gap: 10px;
+                margin-top: 22px;
+            }
+            .github-button {
+                margin-top: 0;
+                padding: 10px 16px;
+            }
+            .github-icon {
+                width: 18px;
+                height: 18px;
+                margin-right: 8px;
+            }
+
+            /* No "About Me" pane on phones (removed by the script too, so
+               the glass effect doesn't track it) */
+            .glass-pane-left {
+                display: none;
+            }
+            .my-custom-text {
+                padding-top: 30px;
+            }
+
+            /* Times New Roman sizes for small screens */
+            body {
+                font-size: 17px;
+            }
+            .glass-content p {
+                font-size: 13px;
+            }
+            .glass-nav a {
+                font-size: clamp(14px, 4.1vw, 16px);
+                letter-spacing: 0.06em;
+            }
+            .text-over-video h2 {
+                font-size: 1.8em;
+            }
+            .text-over-video p {
+                font-size: 1.05em;
+            }
+            .cv-section > h2 {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Phone in landscape: little height, so hide the subtitle */
+        @media (max-height: 500px) {
+            .glass-content p {
+                display: none;
+            }
+            .text-over-video {
+                padding-top: calc(var(--header-bottom, 95px) + 10px);
+            }
+            .cv-section,
+            .site-footer {
+                scroll-margin-top: calc(var(--header-bottom, 95px) + 12px);
+            }
+        }
+
+        /* Test meter (bottom left) */
+        .glass-meter { position: fixed; left: 8px; bottom: 8px; z-index: 200; max-width: calc(100% - 16px);
+            font: 11px/1.3 -apple-system, system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.7);
+            padding: 5px 8px; border-radius: 8px; pointer-events: auto; }
+    </style>
+</head>
+<body>
+    
+    <video class="background-video" autoplay loop muted playsinline preload="auto" poster="../images/background-poster.jpg">
+        <source src="../images/background-video-phone.webm" type="video/webm" media="(max-width: 768px), (max-height: 500px)">
+        <source src="../images/background-video-phone.mp4" type="video/mp4" media="(max-width: 768px), (max-height: 500px)">
+        <source src="../images/background-video.webm" type="video/webm">
+        <source src="../images/background-video.mp4" type="video/mp4">
+    </video>
+    
+    <div class="text-over-video">
+        <h2>Physicist, Data Scientist.</h2>
+        <p>Data physicist and computational scientist working on complex physical systems and scalable data engineering. I am currently pursuing a Master's in Physics of Data at the University of Padova, applying statistical mechanics, machine learning and high-performance computing to turn challenging datasets into robust, physically grounded models.</p>
+
+        <div class="hero-buttons">
+            <a href="https://github.com/EstebanCardenas2001" target="_blank" rel="noopener" class="github-button">
+                <svg class="github-icon" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" fill="white" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2s.15.46.55.38c3.18-1.06 5.47-4.05 5.47-7.59C16 3.58 12.42 0 8 0z"></path></svg>
+                View My GitHub
+            </a>
+            <a href="mailto:estebanfernando.cardenasandino@studenti.unipd.it" class="github-button">
+                <svg class="github-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="white" d="M2 4h20v16H2V4zm2 2v.5l8 5 8-5V6H4zm16 2.85-8 5-8-5V18h16V8.85z"></path></svg>
+                Contact Me
+            </a>
+            <a href="../Esteban_Cardenas_CV.pdf" download class="github-button">
+                <svg class="github-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="white" d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3zM4 19h16v2H4v-2z"></path></svg>
+                Download CV
+            </a>
+        </div>
+    </div>
+    <div class="glass-pane glass-effect glass-fallback">
+        <div class="glass-content">
+            <h2>Esteban Cardenas A.</h2>
+            <p>Master's student in Physics of Data · University of Padova</p>
+            <nav class="glass-nav" aria-label="Sections">
+                <a href="#research">Research</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#publications">Publications</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="my-custom-text">
+        <div class="glass-pane-left glass-effect glass-fallback">
+            <div class="glass-content">
+                <h2 class="about-title">About Me</h2>
+            </div>
+        </div>
+
+        <section class="cv-section" id="education">
+            <h2>Education</h2>
+
+            <div class="cv-entry">
+                <div class="cv-item">
+                    <span><strong>Università degli Studi di Padova</strong><br><em>Master's in Physics of Data</em></span>
+                    <span class="cv-date">Oct 2025 – Present<br>Padova, Italy</span>
+                </div>
+                <ul class="cv-bullets">
+                    <li>Specializing in computational physics, machine learning, stochastic processes and statistical mechanics of complex systems.</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-item">
+                    <span><strong>Escuela Politécnica Nacional</strong><br><em>Bachelor in Physics, Cum Laude</em></span>
+                    <span class="cv-date">Jun 2020 – Dec 2024<br>Quito, Ecuador</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cv-section" id="research">
+            <h2>Research Experience</h2>
+
+            <div class="cv-entry">
+                <div class="cv-item">
+                    <span><strong>Research, Temporal Estimators of Peculiar GRBs</strong><br><em>Escuela Politécnica Nacional</em></span>
+                    <span class="cv-date">Nov 2023 – Present<br>Quito, Ecuador</span>
+                </div>
+                <ul class="cv-bullets">
+                    <li>Built custom Python codebases to compute spectral and temporal parameters for large-scale astronomical datasets.</li>
+                    <li>Ran data analysis pipelines on transient phenomena using HEASoft and the Swift observatory database.</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-item">
+                    <span><strong>Data Analysis Intern (Astrophysics)</strong><br><em>Radboud University Postdoctoral Research / EPN</em></span>
+                    <span class="cv-date">Mar 2024 – Jun 2024<br>Quito, Ecuador</span>
+                </div>
+                <ul class="cv-bullets">
+                    <li>Applied statistical modeling to gamma-ray bursts and transient phenomena, identifying anomaly patterns in unstructured data.</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-item">
+                    <span><strong>Condensed Matter Laboratory Intern</strong><br><em>Escuela Politécnica Nacional</em></span>
+                    <span class="cv-date">Oct 2022 – Mar 2023<br>Quito, Ecuador</span>
+                </div>
+                <ul class="cv-bullets">
+                    <li>Synthesized and characterized graphene quantum dots via hydrothermal methods.</li>
+                    <li>Measured material properties using UV-VIS, FTIR and cyclic voltammetry.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cv-section" id="projects">
+            <h2>Projects</h2>
+
+            <div class="project-grid">
+                <details class="project-card">
+                    <summary>
+                        <span class="project-head">
+                            <h3>EUV Phase Retrieval</h3>
+                            <span class="project-sub">Digital twin and U-Net surrogate for inverse optical phase retrieval</span>
+                        </span>
+                        <svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="project-body">
+                        <p>PyTorch optical simulator with differentiable physics, Total Variation optimization and Monte Carlo uncertainty estimation.</p>
+                        <div class="tags"><span>Python</span><span>PyTorch</span></div>
+                        <a class="project-link" href="https://github.com/EstebanCardenas2001/EUV_phase_retrieval" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="white" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2s.15.46.55.38c3.18-1.06 5.47-4.05 5.47-7.59C16 3.58 12.42 0 8 0z"></path></svg>View code</a>
+                    </div>
+                </details>
+
+                <details class="project-card">
+                    <summary>
+                        <span class="project-head">
+                            <h3>Phase-Transition Dynamics in a 2D Lennard-Jones Fluid</h3>
+                            <span class="project-sub">Non-equilibrium thermodynamics simulation</span>
+                        </span>
+                        <svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="project-body">
+                        <p>GPU-accelerated simulation showing spontaneous symmetry breaking and macroscopic droplet formation.</p>
+                        <div class="tags"><span>Python</span><span>PyTorch</span><span>CUDA</span></div>
+                        <a class="project-link" href="https://github.com/EstebanCardenas2001/Phase-Transition-Nucleation-Dynamics-in-a-2D-Lennard-Jones-Fluid" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="white" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2s.15.46.55.38c3.18-1.06 5.47-4.05 5.47-7.59C16 3.58 12.42 0 8 0z"></path></svg>View code</a>
+                    </div>
+                </details>
+
+                <details class="project-card">
+                    <summary>
+                        <span class="project-head">
+                            <h3>High-Frequency Tick Data Wrangler</h3>
+                            <span class="project-sub">Statistical mechanics approach to market microstructure</span>
+                        </span>
+                        <svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="project-body">
+                        <p>High-performance pipeline processing millions of raw cryptocurrency trades to extract predictive, low-noise signals.</p>
+                        <div class="tags"><span>Python</span><span>Jupyter</span></div>
+                        <a class="project-link" href="https://github.com/EstebanCardenas2001/High-Frequency-Tick-Data-Wrangler-A-Statistical-Mechanics-Approach-to-Market-Microstructure" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="white" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2s.15.46.55.38c3.18-1.06 5.47-4.05 5.47-7.59C16 3.58 12.42 0 8 0z"></path></svg>View code</a>
+                    </div>
+                </details>
+
+                <details class="project-card">
+                    <summary>
+                        <span class="project-head">
+                            <h3>Comparative Machine Learning Benchmarking</h3>
+                            <span class="project-sub">Laboratory of Computational Physics</span>
+                        </span>
+                        <svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="project-body">
+                        <p>Benchmarked gradient boosting against neural networks on tabular and time-series activity recognition data, with Dockerized MySQL data management.</p>
+                        <div class="tags"><span>Python</span><span>PyTorch</span><span>Scikit-learn</span><span>Docker</span></div>
+                    </div>
+                </details>
+
+                <details class="project-card">
+                    <summary>
+                        <span class="project-head">
+                            <h3>Streaming Processing of QUAX Experiment Data</h3>
+                            <span class="project-sub">Distributed live processing pipeline</span>
+                        </span>
+                        <svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="project-body">
+                        <p>Distributed pipeline handling high-throughput experimental data for rapid downstream analysis.</p>
+                        <div class="tags"><span>Python</span><span>Jupyter</span></div>
+                        <a class="project-link" href="https://github.com/EstebanCardenas2001/Streaming-Processing-of-QUAX-Experiment-Data" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="white" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2s.15.46.55.38c3.18-1.06 5.47-4.05 5.47-7.59C16 3.58 12.42 0 8 0z"></path></svg>View code</a>
+                    </div>
+                </details>
+
+                <details class="project-card">
+                    <summary>
+                        <span class="project-head">
+                            <h3>Positron-Induced Muon Source</h3>
+                            <span class="project-sub">Monte Carlo simulation</span>
+                        </span>
+                        <svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="project-body">
+                        <p>Monte Carlo model of unpolarized e<sup>+</sup>e<sup>−</sup> → μ<sup>+</sup>μ<sup>−</sup> scattering via a virtual photon mediator.</p>
+                        <div class="tags"><span>Python</span><span>Jupyter</span></div>
+                        <a class="project-link" href="https://github.com/EstebanCardenas2001/Simulation-of-a-positron-induced-Muon-Source" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="white" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2s.15.46.55.38c3.18-1.06 5.47-4.05 5.47-7.59C16 3.58 12.42 0 8 0z"></path></svg>View code</a>
+                    </div>
+                </details>
+
+                <details class="project-card">
+                    <summary>
+                        <span class="project-head">
+                            <h3>Custom 8-Bit Breadboard Computer</h3>
+                            <span class="project-sub">Logic-gate level system design</span>
+                        </span>
+                        <svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="project-body">
+                        <p>Built and debugged an 8-bit computer based on Ben Eater's architecture, from RAM modules to control-word logic.</p>
+                        <div class="tags"><span>Electronics</span><span>Hardware</span></div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="cv-section" id="skills">
+            <h2>Technical Skills</h2>
+
+            <div class="skill-group">
+                <h3>Programming</h3>
+                <div class="tags"><span>Python</span><span>SQL</span><span>C++</span><span>Fortran</span><span>R</span></div>
+            </div>
+            <div class="skill-group">
+                <h3>Machine Learning &amp; Data Science</h3>
+                <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>SciPy</span><span>U-Net</span><span>Gradient Boosting</span></div>
+            </div>
+            <div class="skill-group">
+                <h3>Tools</h3>
+                <div class="tags"><span>Docker</span><span>Docker Compose</span><span>Git</span><span>Jupyter</span><span>MySQL</span><span>CUDA</span><span>HEASoft</span></div>
+            </div>
+            <div class="skill-group">
+                <h3>Domain Expertise</h3>
+                <div class="tags"><span>Monte Carlo Simulations</span><span>Time-Series Analysis</span><span>High-Frequency Data</span><span>Distributed Pipelines</span><span>Image / Phase Retrieval</span></div>
+            </div>
+            <div class="skill-group">
+                <h3>Languages</h3>
+                <div class="tags"><span>Spanish (Native)</span><span>English (Fluent)</span></div>
+            </div>
+        </section>
+
+        <section class="cv-section" id="publications">
+            <h2>Publications and Presentations</h2>
+
+            <ul class="publications-list">
+                <li><strong>Publication:</strong> Noriega, N., Cárdenas, E. F., Chacón, J. A., &amp; Vásquez, N. (2024). Temporal Estimators of Peculiar GRBs. <em>Journal of Physics: Conference Series</em>, 2796(1), 012001. <a href="https://doi.org/10.1088/1742-6596/2796/1/012001" target="_blank" rel="noopener">doi:10.1088/1742-6596/2796/1/012001</a></li>
+                <li><strong>Poster:</strong> 9th Colombian Meeting on High Energy Physics (ComHEP), <em>Unveiling the Enigmatic Nature of Peculiar Long GRBs in Swift's Third Catalog</em>, December 2024.</li>
+                <li><strong>Poster (2nd place, best poster):</strong> International Congress of Physics (CIF), ESPOCH, Riobamba, <em>Unveiling the Enigmatic Nature of Peculiar Long GRBs</em>, October 2024.</li>
+                <li><strong>Poster:</strong> XXXII IAU General Assembly, Cape Town, <em>Unveiling the Enigmatic Nature of Peculiar Long GRBs</em>, August 2024.</li>
+                <li><strong>Poster:</strong> Physics Meeting EPN, Quito, <em>Temporal Estimators of Peculiar GRBs</em>, October 2023.</li>
+            </ul>
+        </section>
+
+        <section class="cv-section" id="leadership">
+            <h2>Leadership, Training and Awards</h2>
+
+            <ul class="publications-list">
+                <li><strong>Summer School in Statistics for Astronomers</strong>, Center for Astrostatistics, Pennsylvania State University (June 2024): intensive training in Bayesian and non-Bayesian statistical methods.</li>
+                <li><strong>President</strong> of the Association of Physics Students at Escuela Politécnica Nacional (Jan 2024 – Jan 2025).</li>
+                <li><strong>Organizing committee</strong> of the Physics Meeting at EPN and the IV Workshop <em>Astronomía en los Andes</em>.</li>
+                <li><strong>Awards:</strong> Third place, Dorothy Coding Challenge (ICTP); Second place, IAPS PLANCKS national preliminaries.</li>
+            </ul>
+        </section>
+
+        <footer class="site-footer" id="contact">
+            <a href="mailto:estebanfernando.cardenasandino@studenti.unipd.it">estebanfernando.cardenasandino@studenti.unipd.it</a>
+            <span>·</span>
+            <a href="https://github.com/EstebanCardenas2001" target="_blank" rel="noopener">GitHub</a>
+            <span>·</span>
+            <span>Padova, Italy</span>
+        </footer>
+    </div>
+
+
+    <script>
+        // Pause the background video while it is scrolled out of view
+        const video = document.querySelector(".background-video");
+        if (video && "IntersectionObserver" in window) {
+            new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) video.play().catch(() => {});
+                else video.pause();
+            }).observe(video);
+        }
+
+        // Phones get a lighter version of the glass: a half-resolution page
+        // snapshot that is not retaken when the address bar moves, a lower
+        // canvas resolution and fewer video frames per second
+        const isPhone = matchMedia("(max-width: 768px), (max-height: 500px)").matches;
+
+        // On phones the hero text can be taller than the screen (landscape),
+        // so stretch the video to cover all of it
+        const hero = document.querySelector(".text-over-video");
+        function fitVideo() {
+            if (!video || !hero) return;
+            video.style.height = isPhone ? hero.offsetHeight + "px" : "";
+        }
+        // Phones have no "About Me" pane; drop it before the glass effect
+        // starts so it isn't tracked as a lens
+        if (isPhone) document.querySelector(".glass-pane-left")?.remove();
+
+        // Where the title box ends, used to space content below it on phones
+        const header = { getBoundingClientRect: () => document.querySelector(".glass-pane").getBoundingClientRect() };
+        function setHeaderBottom() {
+            document.documentElement.style.setProperty(
+                "--header-bottom", Math.round(header.getBoundingClientRect().bottom) + "px");
+        }
+        if (isPhone) {
+            fitVideo();
+            setHeaderBottom();
+            window.addEventListener("resize", () => { fitVideo(); setHeaderBottom(); }, { passive: true });
+        }
+
+        // Project cards open and close with a short slide instead of a jump
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.querySelectorAll(".project-card").forEach((card) => {
+            const summary = card.querySelector("summary");
+            const body = card.querySelector(".project-body");
+            summary.addEventListener("click", (e) => {
+                if (reduceMotion || !body.animate) return;
+                e.preventDefault();
+                if (card._anim) card._anim.cancel();
+                const opening = !card.open;
+                if (opening) card.open = true;
+                const full = body.scrollHeight;
+                body.style.overflow = "hidden";
+                card._anim = body.animate(
+                    { height: opening ? ["0px", full + "px"] : [full + "px", "0px"],
+                      opacity: opening ? [0, 1] : [1, 0] },
+                    { duration: 260, easing: "ease-out" });
+                card._anim.onfinish = () => {
+                    if (!opening) card.open = false;
+                    body.style.overflow = "";
+                    card._anim = null;
+                };
+            });
+        });
+
+    </script>
+
+    <script type="module" src="./src/main.tsx"></script>
+</body>
+</html>
